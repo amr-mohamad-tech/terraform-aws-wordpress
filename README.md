@@ -92,7 +92,7 @@ user and password in from Terraform instead of hardcoding them in the script.
 
 - The plan showed 5 resources to be added: the security group, its two inbound rules (HTTP and SSH), its outbound rule, and the EC2 instance. It also listed the three outputs that would be available once the resources were created.
 
-![terraform plan](tfplan.png)
+![terraform plan](image-2.png)
 
 ### Step 3: Apply
 - I applied the configuration and typed `yes` to confirm:
