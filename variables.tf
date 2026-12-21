@@ -10,3 +10,8 @@ variable "instance_ami" {
 variable "my_ip" {
   type = string
 }
+
+variable "db_password" {
+  type      = string
+  sensitive = true
+}

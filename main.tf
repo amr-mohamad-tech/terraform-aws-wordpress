@@ -44,5 +44,10 @@ resource "aws_instance" "wordpress-terraform" {
   instance_type = var.instance_type
   key_name      = "wordpress-terraform"
   vpc_security_group_ids = [aws_security_group.wordpress_sg.id]
+    user_data = templatefile("user-data.sh", {
+    db_name     = "wordpress"
+    db_user     = "wpuser"
+    db_password = var.db_password
+  })
 }
 
