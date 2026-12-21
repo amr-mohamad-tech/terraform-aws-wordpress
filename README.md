@@ -20,6 +20,8 @@ Before starting, I made sure I had:
 ## Architecture
 
 ## Project Structure 
+## Project Structure
+```
 wordpress-terraform/
 ├── main.tf               # my provider, security group and EC2 instance
 ├── variables.tf          # the inputs I declared
@@ -29,6 +31,7 @@ wordpress-terraform/
 ├── .terraform.lock.hcl   # records the exact AWS provider version
 ├── .gitignore            # keeps my state, tfvars and keys out of Git
 └── README.md             # my project write-up
+```
 
 ## Configuration
 **main.tf**: I set up the AWS provider in `eu-north-1`, created the security
