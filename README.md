@@ -20,16 +20,7 @@ Before starting, I made sure I had:
 ## Architecture
 
 ## Project Structure 
-wordpress-terraform/
-├── main.tf               # my provider, security group and EC2 instance
-├── variables.tf          # the inputs I declared
-├── outputs.tf            # instance details Terraform outputs after apply
-├── user-data.sh          # my script that installs WordPress on boot
-├── terraform.tfvars      # my variable values (not committed)
-├── .terraform.lock.hcl   # records the exact AWS provider version
-├── .gitignore            # keeps my state, tfvars and keys out of Git
-├── README.md             # my project write-up
-
+![Project Structure](image-1.png)
 
 ## Configuration
 **main.tf**: I set up the AWS provider in `eu-north-1`, created the security
