@@ -2,13 +2,66 @@
 Provisioning a full WordPress stack on EC2 with infrastructure as code.
 
 ## Project Summary
+In this project I deployed a WordPress site on AWS using Terraform. I set out to
+provision every part of the infrastructure, including the EC2 instance and its
+security group, entirely through code, so I could create and remove the whole
+environment consistently without any manual configuration in the AWS console.
+
+I wrote a user data script that installs WordPress when the instance first
+boots, so once I run `terraform apply`, my site is reachable on the instance's
+public IP.
+
+## Prerequisites
+Before starting, I made sure I had:
+- An AWS account with the AWS CLI configured
+- Terraform installed
+- A key pair in `eu-north-1`, which I created for SSH access in case I needed to troubleshoot
 
 ## Architecture
 
 ## Project Structure 
+wordpress-terraform/
+├── main.tf               # my provider, security group and EC2 instance
+├── variables.tf          # the inputs I declared
+├── outputs.tf            # instance details Terraform outputs after apply
+├── user-data.sh          # my script that installs WordPress on boot
+├── terraform.tfvars      # my variable values (not committed)
+├── .terraform.lock.hcl   # records the exact AWS provider version
+├── .gitignore            # keeps my state, tfvars and keys out of Git
+├── README.md             # my project write-up
 
-## Prerequisites
 
 ## Configuration
+**main.tf**: I set up the AWS provider in `eu-north-1`, created the security
+group and launched the EC2 instance here. I kept the provider configuration in
+this file to keep the project structure minimal.
+
+**variables.tf**: I declared my inputs here: the instance type (`t3.micro`), the
+AMI, my IP for SSH access and the database password. I marked the password as
+sensitive so Terraform hides it in its output.
+
+**terraform.tfvars**: I set my actual values here. I excluded this file from my
+GitHub repository because it contains my IP address and the database password.
+
+**outputs.tf**: I output the instance ID so I can see it once `apply` finishes.
+
+| Direction | Port | Allowed from | Purpose |
+|-----------|------|--------------|---------|
+| Inbound | 80 (HTTP) | Anyone | Lets anyone visit the WordPress site in a browser |
+| Inbound | 22 (SSH) | My IP address only | Lets me log in to the server so I can troubleshoot if the setup fails | 
+| Outbound | All | Anywhere | Lets the server download WordPress and the software needed |
+
+I chose not to open MySQL (3306) because I run the database on the same
+instance, so it never needs to be reached from outside.
+
+**User data script**: This script runs automatically the first time the
+instance starts. It:
+1. Installs the web server (Apache), PHP and the database (MariaDB)
+2. Creates the WordPress database and a database user
+3. Downloads WordPress into the web folder
+4. Fills in `wp-config.php` with the database details
+
+I load the script with `templatefile()`, which lets me pass the database name,
+user and password in from Terraform instead of hardcoding them in the script.
 
 ## Deployment 
