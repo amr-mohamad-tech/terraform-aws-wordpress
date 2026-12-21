@@ -95,11 +95,13 @@ user and password in from Terraform instead of hardcoding them in the script.
 <img width="759" height="408" alt="image" src="https://github.com/user-attachments/assets/a63476ea-bf08-4582-8847-595c4c99f250" />
 
 ### Step 3: Apply
-- I applied the configuration and typed `yes` to confirm:
+- I ran `terraform apply` to create the resources, and typed `yes` when Terraform asked me to confirm the plan:
 
   ```bash
   terraform apply
   ```
+
+- Once Terraform had finished creating all 5 resources, it displayed "Apply complete" along with my three outputs: the instance ID, the instance's public IP address and the WordPress URL.
 
 - When it finished, Terraform printed the instance ID, public IP and WordPress URL.
 
