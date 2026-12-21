@@ -103,4 +103,4 @@ user and password in from Terraform instead of hardcoding them in the script.
 
 - When it finished, Terraform printed the instance ID, public IP and WordPress URL.
 
-[terraform-apply](image-3.png)
+![alt text](image-3.png)
