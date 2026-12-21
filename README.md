@@ -92,7 +92,7 @@ user and password in from Terraform instead of hardcoding them in the script.
 
 - The plan showed 5 resources to be added: the security group, its two inbound rules (HTTP and SSH), its outbound rule, and the EC2 instance. It also listed the three outputs that would be available once the resources were created.
 
-![terraform plan](image-2.png)
+<img width="759" height="408" alt="image" src="https://github.com/user-attachments/assets/a63476ea-bf08-4582-8847-595c4c99f250" />
 
 ### Step 3: Apply
 - I applied the configuration and typed `yes` to confirm:
@@ -103,4 +103,4 @@ user and password in from Terraform instead of hardcoding them in the script.
 
 - When it finished, Terraform printed the instance ID, public IP and WordPress URL.
 
-![alt text](image-3.png)
+<img width="1197" height="582" alt="image" src="https://github.com/user-attachments/assets/a3b8362f-2707-4403-a039-388e81f72cc6" />
