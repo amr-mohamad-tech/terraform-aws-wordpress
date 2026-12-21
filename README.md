@@ -19,7 +19,6 @@ Before starting, I made sure I had:
 
 ## Architecture
 
-## Project Structure 
 ## Project Structure
 ```
 wordpress-terraform/
