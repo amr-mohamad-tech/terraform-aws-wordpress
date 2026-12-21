@@ -18,6 +18,7 @@ Before starting, I made sure I had:
 - A key pair in `eu-north-1`, which I created for SSH access in case I needed to troubleshoot
 
 ## Architecture
+![terraform-wordpress-architecture](architecture)
 
 ## Project Structure
 ```
@@ -68,3 +69,36 @@ I load the script with `templatefile()`, which lets me pass the database name,
 user and password in from Terraform instead of hardcoding them in the script.
 
 ## Deployment 
+
+### Step 1: Initialise and validate
+- I ran `terraform init` in my project folder, which downloaded the AWS provider (v6.75.0) that Terraform needs to create resources in AWS:
+
+  ```bash
+  terraform init
+  ```
+
+- I then ran `terraform validate` to check my configuration files for syntax errors and incorrect references before creating anything:
+
+  ```bash
+  terraform validate
+  ```
+
+### Step 2: Plan
+- I ran `terraform plan` to preview exactly what Terraform would create in my AWS account, without making any changes yet:
+
+  ```bash
+  terraform plan
+  ```
+
+- The plan showed 5 resources to be added: the security group, its two inbound rules (HTTP and SSH), its outbound rule, and the EC2 instance. It also listed the three outputs that would be available once the resources were created.
+
+![terraform plan](tfplan.png)
+
+### Step 3: Apply
+- I applied the configuration and typed `yes` to confirm:
+
+  ```bash
+  terraform apply
+  ```
+
+- When it finished, Terraform printed the instance ID, public IP and WordPress URL.
