@@ -20,7 +20,16 @@ Before starting, I made sure I had:
 ## Architecture
 
 ## Project Structure 
-![Project Structure](image-1.png)
+**Security group**
+
+| Direction | Port | Allowed from | Purpose |
+|-----------|------|--------------|---------|
+| Inbound | 80 (HTTP) | Anyone | Lets anyone visit the WordPress site in a browser |
+| Inbound | 22 (SSH) | My IP address only | Lets me log in to the server so I can troubleshoot if the setup fails |
+| Outbound | All | Anywhere | Lets the server download WordPress and the software needed |
+
+I chose not to open MySQL (3306) because I run the database on the same
+instance, so it never needs to be reached from outside.
 
 ## Configuration
 **main.tf**: I set up the AWS provider in `eu-north-1`, created the security
@@ -36,14 +45,6 @@ GitHub repository because it contains my IP address and the database password.
 
 **outputs.tf**: I output the instance ID so I can see it once `apply` finishes.
 
-| Direction | Port | Allowed from | Purpose |
-|-----------|------|--------------|---------|
-| Inbound | 80 (HTTP) | Anyone | Lets anyone visit the WordPress site in a browser |
-| Inbound | 22 (SSH) | My IP address only | Lets me log in to the server so I can troubleshoot if the setup fails | 
-| Outbound | All | Anywhere | Lets the server download WordPress and the software needed |
-
-I chose not to open MySQL (3306) because I run the database on the same
-instance, so it never needs to be reached from outside.
 
 **User data script**: This script runs automatically the first time the
 instance starts. It:
