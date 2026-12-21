@@ -20,16 +20,15 @@ Before starting, I made sure I had:
 ## Architecture
 
 ## Project Structure 
-**Security group**
-
-| Direction | Port | Allowed from | Purpose |
-|-----------|------|--------------|---------|
-| Inbound | 80 (HTTP) | Anyone | Lets anyone visit the WordPress site in a browser |
-| Inbound | 22 (SSH) | My IP address only | Lets me log in to the server so I can troubleshoot if the setup fails |
-| Outbound | All | Anywhere | Lets the server download WordPress and the software needed |
-
-I chose not to open MySQL (3306) because I run the database on the same
-instance, so it never needs to be reached from outside.
+wordpress-terraform/
+├── main.tf               # my provider, security group and EC2 instance
+├── variables.tf          # the inputs I declared
+├── outputs.tf            # instance details Terraform outputs after apply
+├── user-data.sh          # my script that installs WordPress on boot
+├── terraform.tfvars      # my variable values (not committed)
+├── .terraform.lock.hcl   # records the exact AWS provider version
+├── .gitignore            # keeps my state, tfvars and keys out of Git
+└── README.md             # my project write-up
 
 ## Configuration
 **main.tf**: I set up the AWS provider in `eu-north-1`, created the security
@@ -45,6 +44,16 @@ GitHub repository because it contains my IP address and the database password.
 
 **outputs.tf**: I output the instance ID so I can see it once `apply` finishes.
 
+**Security group**
+
+| Direction | Port | Allowed from | Purpose |
+|-----------|------|--------------|---------|
+| Inbound | 80 (HTTP) | Anyone | Lets anyone visit the WordPress site in a browser |
+| Inbound | 22 (SSH) | My IP address only | Lets me log in to the server so I can troubleshoot if the setup fails |
+| Outbound | All | Anywhere | Lets the server download WordPress and the software needed |
+
+I chose not to open MySQL (3306) because I run the database on the same
+instance, so it never needs to be reached from outside.
 
 **User data script**: This script runs automatically the first time the
 instance starts. It:
