@@ -49,5 +49,9 @@ resource "aws_instance" "wordpress-terraform" {
     db_user     = "wpuser"
     db_password = var.db_password
   })
+
+  tags = {
+    Name = "wordpress-terraform"
+  }
 }
 
