@@ -6,3 +6,7 @@ variable "instance_type" {
 variable "instance_ami" {
   type = string
 }
+
+variable "my_ip" {
+  type = string
+}
