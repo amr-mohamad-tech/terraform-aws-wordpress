@@ -1,17 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "eu-north-1"
-  # Configure the AWS Provider
-}
-
 resource "aws_security_group" "wordpress_sg" {
   name        = "wordpress-sg"
   description = "Allow HTTP and SSH"
